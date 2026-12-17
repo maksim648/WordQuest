@@ -23,7 +23,9 @@ artifacts/
 *.pdb
 
 # ── WordQuest local data (portable mode, databases, logs, backups) ────
-data/
+# Лише коренева тека даних: /data/ (без слеша правило "data/" також
+# збігалося б із текою вихідного коду src/WordQuest.Infrastructure/Data/).
+/data/
 *.db
 *.db-wal
 *.db-shm
