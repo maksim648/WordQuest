@@ -1,0 +1,44 @@
+# ── .NET / Visual Studio ──────────────────────────────────────────────
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.coverage
+coverage/
+TestResults/
+*.trx
+*.coveragexml
+
+# ── Build output / publish ────────────────────────────────────────────
+publish/
+out/
+artifacts/
+*.exe
+*.dll
+*.pdb
+
+# ── WordQuest local data (portable mode, databases, logs, backups) ────
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ── IDE / OS ──────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Local secrets / temp ──────────────────────────────────────────────
+*.tmp
+*.bak
+.env

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>WordQuest</AssemblyName>
+    <RootNamespace>WordQuest.UI</RootNamespace>
+    <SatelliteResourceLanguages>uk</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WordQuest.Application\WordQuest.Application.csproj" />
+    <ProjectReference Include="..\WordQuest.Domain\WordQuest.Domain.csproj" />
+    <ProjectReference Include="..\WordQuest.Infrastructure\WordQuest.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

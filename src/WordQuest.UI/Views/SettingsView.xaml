@@ -1,0 +1,247 @@
+<UserControl x:Class="WordQuest.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="SettingBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="130"/>
+            <Setter Property="Margin" Value="0,0,16,10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,20,24,28" MaxWidth="1040">
+            <TextBlock Text="Налаштування" Style="{StaticResource H1}"/>
+            <TextBlock Text="Усі параметри зберігаються локально для активного профілю." Style="{StaticResource MutedText}" Margin="0,0,0,6"/>
+            <TextBlock Text="{Binding DataFolderHint}" Style="{StaticResource MutedText}" Margin="0,0,0,14"/>
+
+            <Border Style="{StaticResource SuccessBadge}" HorizontalAlignment="Left" Margin="0,0,0,12"
+                    Visibility="{Binding Message, Converter={StaticResource TextToVis}}">
+                <TextBlock Text="{Binding Message}" FontSize="13" Foreground="{DynamicResource SuccessBrush}"/>
+            </Border>
+
+            <!-- Навчання -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="🎓 Навчання та денні ліміти" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Денна ціль (карток)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding DailyGoalCards}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Нових карток на день" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding NewCardsPerDay}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Повторень на день" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding ReviewsPerDay}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Початок навчальної доби (год)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding DayStartHour}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <TextBlock Text="Навчальна доба починається в задану годину (типово 04:00), щоб нічні заняття зараховувалися до попереднього дня." Style="{StaticResource MutedText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Інтерфейс -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="🎨 Інтерфейс і нагадування" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4" Width="210">
+                            <TextBlock Text="Тема оформлення" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" DisplayMemberPath="Name"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4" Width="150">
+                            <TextBlock Text="Час нагадування (ГГ:хх)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding ReminderTime, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <CheckBox Content="Звукові ефекти" IsChecked="{Binding SoundEnabled, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <CheckBox Content="Гарячі клавіши (Ctrl+1…9)" IsChecked="{Binding HotkeysEnabled, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <CheckBox Content="Нагадування про навчання" IsChecked="{Binding ReminderEnabled, Mode=TwoWay}" Margin="0,0,18,6"/>
+                    </WrapPanel>
+                    <TextBlock Text="Додаткові теми (Ліс, Океан, Захід сонця, Північ) відкриваються в магазині за кристали." Style="{StaticResource MutedText}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Гейміфікація -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="🏆 Гейміфікація" Style="{StaticResource H2}"/>
+                    <CheckBox Content="Увімкнути гейміфікацію (XP, рівні, кристали, досягнення)" IsChecked="{Binding GamificationEnabled, Mode=TwoWay}" Margin="0,0,0,10"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="XP за правильну відповідь" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding CorrectAnswerXp}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Бонус за нове слово" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding NewWordBonusXp}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Бонус за денну ціль" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding DailyGoalBonusXp}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Крок серії (%)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding StreakStepPercent}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Макс. бонус серії (%)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding StreakMaxPercent}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Мін. час відповіді для XP (мс)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MinResponseMsForXp}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Кристалів за рівень" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding CrystalsPerLevel}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- SRS -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="🔁 Інтервальне повторення (SM-2)" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Початкова легкість" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding InitialEase}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Мінімальна легкість" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MinEase}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Максимальна легкість" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MaxEase}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Штраф легкості: Знову" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding EasePenaltyAgain}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Штраф легкості: Важко" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding EasePenaltyHard}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Бонус легкості: Легко" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding EaseBonusEasy}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Множник «Важко»" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding HardMultiplier}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Множник «Легко»" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding EasyMultiplier}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Розкид інтервалу (частка)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding IntervalJitter}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Макс. інтервал (днів)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MaxIntervalDays}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Кроки навчання (хв, через кому)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding LearningStepsMinutes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource SettingBox}" Width="160"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Інтервал випуску (днів)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding GraduatingIntervalDays}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Інтервал «Засвоєно» (днів)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MasteredIntervalDays}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Повільна відповідь (мс)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding SlowResponseMs}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Вага міні-ігор (0–1)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding MiniGameWeight}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <CheckBox Content="Повільна відповідь зараховується як «Важко»" IsChecked="{Binding SlowResponseCountsAsHard, Mode=TwoWay}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Міні-ігри -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="🎮 Міні-ігри" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Тривалість «Блискавки» (с)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding LightningDurationSec}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Штраф за помилку (с)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding LightningPenaltySec}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Швидкі пари (с)" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding PairsFastSeconds}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Імпорт -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="📥 Імпорт" Style="{StaticResource H2}"/>
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Мін. частота слова" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding ImportMinFrequency}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,4">
+                            <TextBlock Text="Мін. довжина слова" Style="{StaticResource FieldLabel}"/>
+                            <TextBox Text="{Binding ImportMinWordLength}" Style="{StaticResource SettingBox}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <CheckBox Content="Ігнорувати службові слова" IsChecked="{Binding ImportIgnoreStopWords, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <CheckBox Content="Ігнорувати власні назви" IsChecked="{Binding ImportIgnoreProperNouns, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <CheckBox Content="Ігнорувати числа" IsChecked="{Binding ImportIgnoreNumbers, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <CheckBox Content="Ігнорувати відомі слова" IsChecked="{Binding ImportIgnoreKnown, Mode=TwoWay}" Margin="0,0,18,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Резервні копії -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="💾 Резервні копії та перенесення" Style="{StaticResource H2}"/>
+                    <WrapPanel Margin="0,0,0,8">
+                        <CheckBox Content="Щоденна автоматична копія бази даних" IsChecked="{Binding AutoBackupEnabled, Mode=TwoWay}" Margin="0,0,18,6"/>
+                        <TextBlock Text="Зберігати останніх копій:" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox Text="{Binding BackupKeepCount}" Width="60" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Button Content="💾 Створити копію БД зараз" Command="{Binding CreateSnapshotCommand}" Margin="0,0,8,8"/>
+                        <Button Content="📤 Експортувати профіль…" Command="{Binding ExportProfileCommand}" Margin="0,0,8,8"/>
+                        <Button Content="📥 Імпортувати профіль…" Command="{Binding ImportProfileCommand}" Margin="0,0,8,8"/>
+                    </WrapPanel>
+                    <TextBlock Text="Експорт профілю зберігає колоди, картки, розклад, статистику й досягнення у файл JSON. Імпорт створює новий профіль." Style="{StaticResource MutedText}"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="💾 Зберегти налаштування" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButton}" Padding="20,9" FontSize="15"/>
+                <Button Content="↺ Скинути до типових" Command="{Binding ResetDefaultsCommand}" Margin="8,0,0,0" Padding="16,9"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

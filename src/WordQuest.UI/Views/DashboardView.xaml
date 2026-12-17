@@ -1,0 +1,130 @@
+<UserControl x:Class="WordQuest.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,20,24,28">
+            <TextBlock Text="{Binding Greeting}" Style="{StaticResource H1}"/>
+            <TextBlock Text="Ваш навчальний простір: денна ціль, серія та швидкий старт." Style="{StaticResource MutedText}" Margin="0,0,0,14"/>
+
+            <WrapPanel Margin="0,0,0,8">
+                <Button Content="🎓 Почати навчання" Command="{Binding StartStudyCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,10,8" Padding="18,9"/>
+                <Button Content="🗂️ Колоди" Command="{Binding OpenDecksCommand}" Margin="0,0,10,8"/>
+                <Button Content="🎮 Ігри" Command="{Binding OpenGamesCommand}" Margin="0,0,10,8"/>
+                <Button Content="📥 Імпорт" Command="{Binding OpenImportCommand}" Margin="0,0,10,8"/>
+                <Button Content="🏆 Досягнення" Command="{Binding OpenAchievementsCommand}" Margin="0,0,10,8"/>
+                <Button Content="📊 Статистика" Command="{Binding OpenStatsCommand}" Margin="0,0,10,8"/>
+            </WrapPanel>
+
+            <!-- Денна ціль -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Денна ціль" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{Binding GoalHint}" FontSize="15" Margin="0,0,0,10"/>
+                        <ProgressBar Value="{Binding GoalProgress}" Height="10" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding TodayDoneText}" Style="{StaticResource MutedText}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="24,0,0,0">
+                        <TextBlock Text="{Binding GoalText}" Style="{StaticResource MetricValue}" FontSize="32" HorizontalAlignment="Center"/>
+                        <TextBlock Text="виконано / ціль" Style="{StaticResource MetricLabel}" HorizontalAlignment="Center"/>
+                        <Border Style="{StaticResource SuccessBadge}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                Visibility="{Binding GoalCompleted, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="🎉 Ціль виконано" FontSize="12" Foreground="{DynamicResource SuccessBrush}"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Ключові показники -->
+            <UniformGrid Columns="4" Margin="0,0,0,2">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding LevelIcon}" FontSize="20" Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding LevelText}" Style="{StaticResource H3}" Margin="0"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding LevelTitle}" Style="{StaticResource MutedText}" Margin="0,0,0,8"/>
+                        <ProgressBar Value="{Binding LevelProgress}" Margin="0,0,0,6"/>
+                        <TextBlock Text="{Binding XpText}" FontSize="13" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding XpToNextText}" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="💎 Кристали" Style="{StaticResource H3}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding CrystalsText}" Style="{StaticResource MetricValue}"/>
+                        <TextBlock Text="Витрачайте в магазині на теми, аватари та заморозки." Style="{StaticResource MutedText}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="🔥 Серія" Style="{StaticResource H3}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding StreakText}" Style="{StaticResource MetricValue}"/>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0">
+                            <Run Text="Найдовша: "/><Run Text="{Binding BestStreakText, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,2,0,0">
+                            <Run Text="Заморозки: "/><Run Text="{Binding FreezesText, Mode=OneWay}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="🎯 Точність" Style="{StaticResource H3}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding AccuracyText}" Style="{StaticResource MetricValue}"/>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0">
+                            <Run Text="Сер. відповідь: "/><Run Text="{Binding AverageResponseText, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,2,0,0">
+                            <Run Text="Повторень: "/><Run Text="{Binding TotalReviewsText, Mode=OneWay}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <UniformGrid Columns="4" Margin="0,0,0,2">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Вивчено слів" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="{Binding WordsLearnedText}" Style="{StaticResource MetricValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Усього карток" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="{Binding TotalCardsText}" Style="{StaticResource MetricValue}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="До повторення зараз" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="{Binding DueNowText}" Style="{StaticResource MetricValue}" FontSize="20"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Досягнення" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="{Binding AchievementsText}" Style="{StaticResource MetricValue}"/>
+                        <ProgressBar Value="{Binding AchievementsProgress}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="Слова за станами" Style="{StaticResource H2}"/>
+                    <TextBlock>
+                        <Run Text="Нові: " Foreground="{DynamicResource MutedBrush}"/><Run Text="{Binding NewCardsText, Mode=OneWay}" FontWeight="SemiBold"/>
+                        <Run Text="   ·   У навчанні: " Foreground="{DynamicResource MutedBrush}"/><Run Text="{Binding LearningCardsText, Mode=OneWay}" FontWeight="SemiBold"/>
+                        <Run Text="   ·   Повторення: " Foreground="{DynamicResource MutedBrush}"/><Run Text="{Binding ReviewCardsText, Mode=OneWay}" FontWeight="SemiBold"/>
+                        <Run Text="   ·   Засвоєні: " Foreground="{DynamicResource MutedBrush}"/><Run Text="{Binding MasteredCardsText, Mode=OneWay}" FontWeight="SemiBold"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
